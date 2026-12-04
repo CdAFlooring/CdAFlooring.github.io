@@ -146,3 +146,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .anim .rv.in{opacity:1;transform:none}
 .anim .tile:hover img.rv.in{transform:scale(1.05)}
 @media (prefers-reduced-motion:reduce){.hero-img{transform:none}.tile img,.swrow img{transition:none}}
+
+/* inside the plank */
+.inside .vwrap{position:relative;max-width:1000px;margin:0 auto 48px;border-radius:28px;overflow:hidden;background:#e9e9ec;aspect-ratio:16/9}
+.inside video{display:block;width:100%;height:100%;object-fit:cover}
+.replay{position:absolute;right:18px;bottom:18px;border:0;border-radius:980px;padding:10px 18px;font:500 15px var(--font);background:rgba(255,255,255,.9);color:var(--ink);cursor:pointer}
+.replay:hover{background:#fff}
+.layers{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;text-align:left}
+.layers .no{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--accent);margin-bottom:6px}
+.layers h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
+.layers h3 small{font-size:14px;font-weight:500;color:var(--accent)}
+.layers p{margin:0;font-size:15px;line-height:1.5;color:#a1a1a6}
+.vid .layers li{opacity:.18;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.vid .layers li.on{opacity:1;transform:none}
+@media(max-width:900px){.layers{grid-template-columns:1fr 1fr;gap:28px 20px}}
+@media(max-width:520px){.layers{grid-template-columns:1fr}.inside .vwrap{border-radius:20px}}
