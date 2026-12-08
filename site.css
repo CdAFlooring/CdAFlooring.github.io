@@ -205,3 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:420px){.cgrid{grid-template-columns:repeat(2,1fr)}}
 .facts .qr dd img{width:148px;height:148px;margin:6px auto 0;border-radius:14px;background:#fff;padding:8px}
 .facts{align-items:start}
+#contact{background:var(--accent-dark);color:#fff}
+#contact .lede{color:rgba(255,255,255,.82)}
+#contact .facts dt{color:rgba(255,255,255,.78)}
+#contact .facts .qr dd img{box-shadow:0 8px 24px rgba(0,0,0,.18)}
