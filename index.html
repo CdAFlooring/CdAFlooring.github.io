@@ -92,7 +92,50 @@
 <p class="note" data-en="Prices include VAT and are estimates. Our team confirms the final price for your site.">ราคารวม VAT เป็นราคาประมาณ ทีมงานยืนยันราคาจริงตามหน้างานอีกครั้ง</p>
 </div></section>
 
-<section id="quote"><div class="wrap">
+<section id="calculator"><div class="wrap">
+<h2 data-en="Estimate your floor.">ประเมินราคาพื้นของคุณ</h2>
+<p class="lede" data-en="Choose your area, thickness and tone. See an estimated price right away.">เลือกพื้นที่ ความหนา และโทนสี แล้วดูราคาประมาณได้ทันที</p>
+<div class="calc">
+<div class="calc-form">
+<div class="cf">
+<div class="cf-head"><label for="calcArea" data-en="Area in square meters">พื้นที่ (ตารางเมตร)</label><div class="areabox"><input id="calcArea" type="number" inputmode="numeric" min="1" max="2000" step="1" value="50" aria-label="m²"><span>ตร.ม.</span></div></div>
+<input id="calcRange" class="range" type="range" min="10" max="500" step="1" value="50" aria-label="m²">
+<div class="rtick"><span>10</span><span>500+</span></div>
+<p class="hint" data-en="Drag the slider or type your own area.">ลากแถบหรือพิมพ์พื้นที่ของคุณเอง</p>
+</div>
+<div class="cf">
+<label class="cl" for="calcType" data-en="Floor thickness">ความหนาของพื้น</label>
+<div class="selwrap"><select id="calcType"><option value="" data-en="Select thickness">เลือกความหนา</option><option value="4" data-en="SPC 4 mm · 230 THB/sq.m.">SPC 4 มม. · 230 บาท/ตร.ม.</option><option value="55" data-en="SPC 5.5 mm · 280 THB/sq.m.">SPC 5.5 มม. · 280 บาท/ตร.ม.</option><option value="75" data-en="SPC 6 mm + IXPE 1.5 mm · 420 THB/sq.m.">SPC 6 มม. + IXPE 1.5 มม. · 420 บาท/ตร.ม.</option><option value="95" data-en="SPC 8 mm + IXPE 1.5 mm · 550 THB/sq.m.">SPC 8 มม. + IXPE 1.5 มม. · 550 บาท/ตร.ม.</option></select></div>
+</div>
+<div class="cf" id="calcColorsWrap" hidden>
+<span class="cl" data-en="Tone">โทนสี</span>
+<div class="cgrid" id="calcColors" role="radiogroup"></div>
+</div>
+<div class="cf">
+<span class="cl" data-en="Installation by our partner crew">ติดตั้งโดยทีมช่างพันธมิตร</span>
+<div class="seg" role="radiogroup"><button type="button" role="radio" class="on" aria-checked="true" data-inst="1" data-en="Yes, include installation">รวมค่าติดตั้ง</button><button type="button" role="radio" aria-checked="false" data-inst="0" data-en="No, product only">เฉพาะสินค้า</button></div>
+</div>
+<div class="remarks"><b data-en="Remarks">หมายเหตุ</b>
+<p data-en="1) Please add about 5% extra area for cutting loss, and about 10% for herringbone or brick patterns.">1) กรุณาเผื่อพื้นที่เพิ่มประมาณ 5% สำหรับเศษที่ตัดทิ้ง และประมาณ 10% สำหรับลายก้างปลาหรือลายอิฐ</p>
+<p data-en="2) Prices include VAT 7% and are estimates. Delivery cost depends on the site. Our team confirms the final price.">2) ราคารวม VAT 7% เป็นราคาประมาณ ค่าขนส่งขึ้นอยู่กับหน้างาน ทีมงานยืนยันราคาจริงอีกครั้ง</p></div>
+</div>
+<aside class="calc-card" aria-live="polite">
+<div class="cc-label" data-en="Estimated total">ราคาประมาณทั้งหมด</div>
+<div class="cc-total"><span id="rTotal">0</span><small data-en="THB">บาท</small></div>
+<div class="cc-sub" data-en="Including VAT 7%">รวม VAT 7% แล้ว</div>
+<dl class="cc-rows">
+<div><dt data-en="Floor product">ค่าพื้น</dt><dd id="rProd">0</dd></div>
+<div><dt data-en="Installation">ค่าติดตั้ง</dt><dd id="rInst">0</dd></div>
+<div><dt data-en="VAT 7% (included)">VAT 7% (รวมอยู่แล้ว)</dt><dd id="rVat">0</dd></div>
+<div><dt data-en="Price per sq.m.">ราคาต่อ ตร.ม.</dt><dd id="rUnit">-</dd></div>
+</dl>
+<p class="cc-sum" id="rSum"></p>
+<a class="btn" id="rCta" href="https://liff.line.me/2012991211-RtkJSOfO" data-en="Get a quote in LINE">ขอใบเสนอราคาใน LINE</a>
+</aside>
+</div>
+</div></section>
+
+<section class="gray" id="quote"><div class="wrap">
 <h2 data-en="Get a quote in three steps.">ขอราคาใน 3 ขั้นตอน</h2>
 <p class="lede" data-en="It takes about a minute, right inside LINE.">ใช้เวลาประมาณหนึ่งนาที ทำใน LINE ได้เลย</p>
 <ol class="steps">
@@ -116,6 +159,8 @@
 <footer><div class="wrap"><span>&copy; CDA Flooring</span><span data-en="Open daily 08:00 - 19:00">เปิดทุกวัน 08:00 - 19:00</span></div></footer>
 <script src="site.js"></script>
 <script src="anim.js"></script>
+<script>window.CDA_CALC={"4": {"price": 230, "items": [{"f": "4-almond-oak.jpg", "n": "Almond Oak"}, {"f": "4-classic-oak.jpg", "n": "Classic Oak"}, {"f": "4-light-beige-oak.jpg", "n": "Light Beige Oak"}, {"f": "4-light-rustic-oak.jpg", "n": "Light Rustic Oak"}, {"f": "4-limed-ash.jpg", "n": "Limed Ash"}, {"f": "4-roasted-oak.jpg", "n": "Roasted Oak"}, {"f": "4-saxon-oak.jpg", "n": "Saxon Oak"}]}, "55": {"price": 280, "items": [{"f": "55-light-beige.jpg", "n": "Light Beige"}, {"f": "55-natural-beige.jpg", "n": "Natural Beige"}, {"f": "55-teak-oak.jpg", "n": "Teak Oak"}]}, "75": {"price": 420, "items": [{"f": "75-peal-oak.jpg", "n": "Peal Oak"}, {"f": "75-supreme-oak-beige.jpg", "n": "Supreme Oak Beige"}, {"f": "75-supreme-oak.jpg", "n": "Supreme Oak"}, {"f": "75-supreme-teak-2.jpg", "n": "Supreme Teak 2"}, {"f": "75-supreme-teak.jpg", "n": "Supreme Teak"}]}, "95": {"price": 550, "items": [{"f": "95-light-beige.jpg", "n": "Light Beige"}, {"f": "95-light-grey.jpg", "n": "Light Grey"}, {"f": "95-natural-beige.jpg", "n": "Natural Beige"}, {"f": "95-weave-teak.jpg", "n": "Weave Teak"}]}};</script>
 <script src="video.js"></script>
+<script src="calc.js"></script>
 </body>
 </html>
