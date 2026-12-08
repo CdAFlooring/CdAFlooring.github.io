@@ -218,3 +218,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 #inside .layers .no,#inside .layers h3 small{color:var(--accent-dark)}
 #inside .vwrap{box-shadow:none;background:#e4e4e2}
 #inside .replay{background:#fff;color:var(--ink)}
+.langs{display:flex;gap:4px;align-items:center;margin-left:4px}
+.langs button{border:0;background:transparent;padding:5px 6px;border-radius:8px;cursor:pointer;line-height:0;opacity:.45;transition:opacity .2s,background .2s}
+.langs button svg{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.langs button:hover{opacity:.85;background:rgba(0,0,0,.05)}
+.langs button[aria-pressed="true"]{opacity:1;background:rgba(0,0,0,.07)}
