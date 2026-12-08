@@ -212,3 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 #contact .facts .qr dd img{box-shadow:0 14px 36px rgba(0,0,0,.28)}
 #contact .facts{grid-template-columns:1fr minmax(260px,320px) 1fr;max-width:980px;align-items:center}
 @media(max-width:760px){#contact .facts{grid-template-columns:1fr}}
+#inside{background:#2e1b10;color:#fff}
+#inside .lede{color:rgba(255,255,255,.72)}
+#inside .layers p{color:rgba(255,255,255,.7)}
+#inside .layers .no,#inside .layers h3 small{color:#e0a974}
