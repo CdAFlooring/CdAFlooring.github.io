@@ -93,44 +93,45 @@
 </div></section>
 
 <section id="calculator"><div class="wrap">
-<h2 data-en="Estimate your floor.">ประเมินราคาพื้นของคุณ</h2>
-<p class="lede" data-en="Choose your area, thickness and tone. See an estimated price right away.">เลือกพื้นที่ ความหนา และโทนสี แล้วดูราคาประมาณได้ทันที</p>
+<h2 data-en="Floor Cost Calculator">คำนวณราคาพื้น</h2>
 <div class="calc">
 <div class="calc-form">
 <div class="cf">
-<div class="cf-head"><label for="calcArea" data-en="Area in square meters">พื้นที่ (ตารางเมตร)</label><div class="areabox"><input id="calcArea" type="number" inputmode="numeric" min="30" max="2000" step="1" value="50" aria-label="m²"><span>ตร.ม.</span></div></div>
+<div class="cf-head"><label for="calcArea" data-en="Area in Square Meters">พื้นที่เป็นตารางเมตร</label><div class="areabox"><input id="calcArea" type="number" inputmode="numeric" min="30" max="2000" step="1" value="50" aria-label="m²"><span>m²</span></div></div>
 <input id="calcRange" class="range" type="range" min="30" max="500" step="1" value="50" aria-label="m²">
-<div class="rtick"><span>30</span><span>500+</span></div>
-<p class="hint" data-en="Drag the slider or type your own area.">ลากแถบหรือพิมพ์พื้นที่ของคุณเอง</p>
+<div class="rtick"><span>30 m²</span><span>500 m²</span></div>
+<p class="hint" data-en="Adjust the slider to represent the floor area you need.">เลื่อนแถบเพื่อกำหนดพื้นที่ที่ต้องการ</p>
 </div>
 <div class="cf">
-<label class="cl" for="calcType" data-en="Floor thickness">ความหนาของพื้น</label>
+<label class="cl" for="calcType" data-en="Floor Type">ประเภทพื้น</label>
 <div class="selwrap"><select id="calcType"><option value="" data-en="Select thickness">เลือกความหนา</option><option value="4" data-en="SPC 4 mm · 230 THB/sq.m.">SPC 4 มม. · 230 บาท/ตร.ม.</option><option value="55" data-en="SPC 5.5 mm · 280 THB/sq.m.">SPC 5.5 มม. · 280 บาท/ตร.ม.</option><option value="75" data-en="SPC 6 mm + IXPE 1.5 mm · 420 THB/sq.m.">SPC 6 มม. + IXPE 1.5 มม. · 420 บาท/ตร.ม.</option><option value="95" data-en="SPC 8 mm + IXPE 1.5 mm · 550 THB/sq.m.">SPC 8 มม. + IXPE 1.5 มม. · 550 บาท/ตร.ม.</option></select></div>
+<p class="hint" data-en="Select the thickness of flooring.">เลือกความหนาของพื้น</p>
 </div>
 <div class="cf" id="calcColorsWrap" hidden>
-<span class="cl" data-en="Tone">โทนสี</span>
+<span class="cl" data-en="Product Choice">เลือกสี</span>
 <div class="cgrid" id="calcColors" role="radiogroup"></div>
 </div>
 <div class="cf">
-<span class="cl" data-en="Installation by our partner crew">ติดตั้งโดยทีมช่างพันธมิตร</span>
-<div class="seg" role="radiogroup"><button type="button" role="radio" class="on" aria-checked="true" data-inst="1" data-en="Yes, include installation">รวมค่าติดตั้ง</button><button type="button" role="radio" aria-checked="false" data-inst="0" data-en="No, product only">เฉพาะสินค้า</button></div>
-</div>
-<div class="remarks"><b data-en="Remarks">หมายเหตุ</b>
+<span class="cl" data-en="Installation">ค่าติดตั้ง</span>
+<div class="selwrap"><select id="calcInst"><option value="1" data-en="Yes, include installation">รวมค่าติดตั้ง</option><option value="0" data-en="No, product only">เฉพาะสินค้า</option></select></div>
+<div class="remarks"><b data-en="Remarks:">หมายเหตุ:</b>
 <p data-en="1) Please add about 5% extra area for cutting loss, and about 10% for herringbone or brick patterns.">1) กรุณาเผื่อพื้นที่เพิ่มประมาณ 5% สำหรับเศษที่ตัดทิ้ง และประมาณ 10% สำหรับลายก้างปลาหรือลายอิฐ</p>
 <p data-en="2) Prices include VAT 7% and are estimates. Delivery cost depends on the site. Our team confirms the final price.">2) ราคารวม VAT 7% เป็นราคาประมาณ ค่าขนส่งขึ้นอยู่กับหน้างาน ทีมงานยืนยันราคาจริงอีกครั้ง</p></div>
 </div>
+</div>
 <aside class="calc-card" aria-live="polite">
-<div class="cc-label" data-en="Estimated total">ราคาประมาณทั้งหมด</div>
-<div class="cc-total"><span id="rTotal">0</span><small data-en="THB">บาท</small></div>
-<div class="cc-sub" data-en="Including VAT 7%">รวม VAT 7% แล้ว</div>
+<div class="cc-label" data-en="Subtotal Floors Cost*">ค่าพื้นรวม*</div>
+<div class="cc-total"><span id="rProd">0</span></div>
+<div class="cc-sub" data-en="*Product cost, VAT included">*ค่าสินค้า รวม VAT แล้ว</div>
 <dl class="cc-rows">
-<div><dt data-en="Floor product">ค่าพื้น</dt><dd id="rProd">0</dd></div>
 <div><dt data-en="Installation">ค่าติดตั้ง</dt><dd id="rInst">0</dd></div>
-<div><dt data-en="VAT 7% (included)">VAT 7% (รวมอยู่แล้ว)</dt><dd id="rVat">0</dd></div>
-<div><dt data-en="Price per sq.m.">ราคาต่อ ตร.ม.</dt><dd id="rUnit">-</dd></div>
+<div><dt data-en="VAT (7%) included">VAT (7%) รวมอยู่แล้ว</dt><dd id="rVat">0</dd></div>
+<div class="tot"><dt data-en="Total Estimated Cost">ราคาประมาณทั้งหมด</dt><dd><span id="rTotal">0</span> <small data-en="THB">บาท</small></dd></div>
 </dl>
-<p class="cc-sum" id="rSum"></p>
-<a class="btn" id="rCta" href="https://liff.line.me/2012991211-RtkJSOfO" data-en="Get a quote in LINE">ขอใบเสนอราคาใน LINE</a>
+<p class="cc-note" id="rSum"></p>
+<p class="cc-note" data-en="Price per sq.m.">ราคาต่อ ตร.ม.: <b id="rUnit">-</b></p>
+<div class="cc-cta"><h3 data-en="Ready to Enhance Your Space?">พร้อมปรับโฉมพื้นที่ของคุณ?</h3><p><u data-en="Clear prices, installation included!">ราคาชัด รวมติดตั้งได้!</u></p>
+<a class="btn" id="rCta" href="https://liff.line.me/2012991211-RtkJSOfO" data-en="Get Your Quote Now">ขอใบเสนอราคาใน LINE</a></div>
 </aside>
 </div>
 </div></section>
@@ -140,7 +141,7 @@
 <p class="lede" data-en="Call or message us on LINE. We reply during opening hours.">โทรหรือทักทาง LINE ได้ ทีมงานตอบกลับในเวลาทำการ</p>
 <dl class="facts">
 <div><dt data-en="Phone">โทรศัพท์</dt><dd><a href="tel:+66994259999">099-425-9999</a></dd></div>
-<div class="qr"><dt data-en="Scan to add us on LINE">สแกนเพิ่มเพื่อน LINE</dt><dd><a href="https://line.me/R/ti/p/@336ifpyt" aria-label="LINE CDA Flooring"><img src="assets/line-qr.png" alt="QR code LINE CDA Flooring" width="148" height="148" loading="lazy"></a></dd></div>
+<div class="qr"><dd><a href="https://line.me/R/ti/p/@336ifpyt" aria-label="LINE CDA Flooring"><img src="assets/line-qr-card.png" alt="QR code LINE @336ifpyt CDA Flooring" width="300" height="300" loading="lazy"></a></dd></div>
 <div><dt data-en="Hours">เวลาทำการ</dt><dd data-en="Every day 08:00 - 19:00">ทุกวัน 08:00 - 19:00</dd></div>
 </dl>
 <div class="actions"><a class="btn on-dark" href="tel:+66994259999" data-en="Call now">โทรเลย</a><a class="btn alt on-dark" href="https://line.me/R/ti/p/@336ifpyt" data-en="Add us on LINE">เพิ่มเพื่อน LINE</a></div>

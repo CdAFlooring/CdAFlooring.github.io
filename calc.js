@@ -42,9 +42,7 @@
   range.addEventListener('input',function(){area.value=range.value;paintRange();calc()});
   area.addEventListener('input',function(){if(A()){range.value=Math.min(A(),range.max)}paintRange();calc()});
   type.addEventListener('change',function(){colors();calc()});
-  [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){
-    [].forEach.call(document.querySelectorAll('.seg button'),function(x){x.classList.remove('on');x.setAttribute('aria-checked','false')});
-    b.classList.add('on');b.setAttribute('aria-checked','true');state.inst=+b.getAttribute('data-inst');calc()})});
+  $('calcInst').addEventListener('change',function(){state.inst=+this.value;calc()});
   new MutationObserver(function(){calc()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   paintRange();calc();
 })();
